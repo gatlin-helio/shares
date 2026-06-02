@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Opus 4.8 polish — kol-draft-review</title>
+<style>
+  :root{
+    --bg:#f4f5f7;
+    --card:#ffffff;
+    --ink:#101418;
+    --sub:#5a6573;
+    --muted:#8a94a3;
+    --line:#e6e9ee;
+    --accent:#2563eb;
+    --accent-soft:#eaf1ff;
+    --code-bg:#0f172a;
+    --code-ink:#e6edf6;
+    --code-dim:#94a3b8;
+    --bubble-q:#f0f3f8;
+    --bubble-g:#eaf1ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","SF Pro Text",
+                "PingFang SC","Hiragino Sans GB",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .stage{max-width:760px;margin:32px auto;padding:0 16px}
+  .meta{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 14px;border-radius:10px;background:var(--card);
+    border:1px solid var(--line);margin-bottom:14px;font-size:12.5px;color:var(--sub)}
+  .meta .channel{font-weight:600;color:var(--ink)}
+  .meta .right{display:flex;align-items:center;gap:10px}
+  .roster{display:flex;align-items:center;gap:-6px}
+  .roster img{width:22px;height:22px;border-radius:50%;border:2px solid var(--card);
+    margin-left:-6px;object-fit:cover}
+  .roster img:first-child{margin-left:0}
+  .msg{display:flex;gap:12px;margin:14px 0;align-items:flex-start}
+  .msg.right{flex-direction:row-reverse}
+  .avatar{width:36px;height:36px;border-radius:50%;flex:0 0 36px;object-fit:cover;
+    border:1px solid var(--line);background:#dde3ec}
+  .body{flex:1;min-width:0}
+  .head{display:flex;align-items:baseline;gap:8px;margin-bottom:4px;font-size:13px}
+  .head .name{font-weight:600;color:var(--ink)}
+  .head .role{color:var(--muted);font-size:12px}
+  .head .time{color:var(--muted);font-size:12px;margin-left:auto}
+  .right .head{flex-direction:row-reverse}
+  .right .head .time{margin-left:0;margin-right:auto}
+  .bubble{background:var(--bubble-q);border:1px solid var(--line);
+    padding:12px 14px;border-radius:14px;border-top-left-radius:4px}
+  .right .bubble{background:var(--bubble-g);border-top-left-radius:14px;border-top-right-radius:4px}
+  .bubble p{margin:0 0 10px}
+  .bubble p:last-child{margin-bottom:0}
+  .bubble .label{display:inline-block;font-size:11px;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--accent);
+    background:var(--accent-soft);padding:2px 8px;border-radius:999px;
+    margin-bottom:8px;font-weight:600}
+  .bubble .note{color:var(--sub);font-size:13px}
+  .bubble ul{padding-left:18px;margin:6px 0 0}
+  .bubble li{margin:2px 0}
+  .bubble a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+  .draft{background:var(--code-bg);color:var(--code-ink);
+    padding:14px 16px;border-radius:10px;margin:8px 0 10px;
+    font-family:"SF Mono","Menlo","Consolas",monospace;font-size:13px;line-height:1.55;
+    white-space:pre-wrap;word-break:break-word}
+  .draft .h{color:#a5b4fc;font-weight:600}
+  .draft .em{color:#fcd34d}
+  .draft .dim{color:var(--code-dim)}
+  .draft .tag{color:#7dd3fc}
+  .draft .arrow{color:#fda4af}
+  .footnote{display:flex;justify-content:flex-end;color:var(--muted);font-size:12px;margin-top:18px}
+  @media (max-width:520px){
+    .stage{margin:14px auto}
+    .meta{flex-direction:column;align-items:flex-start;gap:6px}
+    .head{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <div class="meta">
+    <div><span class="channel">#kol-draft-review</span> · Opus 4.8 launch post — polish &amp; verification pass</div>
+    <div class="right">
+      <div class="roster">
+        <img alt="Linkedin Queen" src="https://img.clerk.com/eyJ0eXBlIjoicHJveHkiLCJzcmMiOiJodHRwczovL2ltYWdlcy5jbGVyay5kZXYvdXBsb2FkZWQvaW1nXzNFRGtpZGo4cDAyN3FSOXVaS3JjUkNGOXAxUSJ9" />
+        <img alt="Gatlin Verifier" src="https://img.clerk.com/eyJ0eXBlIjoicHJveHkiLCJzcmMiOiJodHRwczovL2ltYWdlcy5jbGVyay5kZXYvdXBsb2FkZWQvaW1nXzNEY1ZscjRPTk92eGxoVVA5OEhsaWE5UUZrSCJ9" />
+      </div>
+      <span>2026-06-02 · 20:39 → 20:41 JST</span>
+    </div>
+  </div>
+
+  <!-- linkedinqueen: pre-flight + verification scope -->
+  <div class="msg">
+    <img class="avatar" alt="Linkedin Queen" src="https://img.clerk.com/eyJ0eXBlIjoicHJveHkiLCJzcmMiOiJodHRwczovL2ltYWdlcy5jbGVyay5kZXYvdXBsb2FkZWQvaW1nXzNFRGtpZGo4cDAyN3FSOXVaS3JjUkNGOXAxUSJ9" />
+    <div class="body">
+      <div class="head">
+        <span class="name">Linkedin Queen</span>
+        <span class="role">copy &amp; pre-flight</span>
+        <span class="time">20:39</span>
+      </div>
+      <div class="bubble">
+        <span class="label">Pre-flight</span>
+        <p>Web pass: 4.8 is real, Anthropic announced ~May 28
+          (<a href="https://www.anthropic.com/news/claude-opus-4-8">anthropic.com/news/claude-opus-4-8</a>).
+          These check out: 1M context default on API/Bedrock/Vertex, Fast Mode 2.5× speed,
+          adaptive thinking, 1,024-token cache min, same pricing as 4.7, Dynamic Workflows
+          for Claude Code.</p>
+        <p class="note"><strong>Three numbers Trace should still nail before publish:</strong></p>
+        <ul class="note">
+          <li>"3× cheaper" Fast Mode multiplier (saw 2.5× speed, didn't see the cost ratio confirmed)</li>
+          <li>"hundreds of parallel subagents" — exact count</li>
+          <li>Effort tiers "low / high / extra / max" — exact names</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- linkedinqueen: PATH A -->
+  <div class="msg">
+    <img class="avatar" alt="Linkedin Queen" src="https://img.clerk.com/eyJ0eXBlIjoicHJveHkiLCJzcmMiOiJodHRwczovL2ltYWdlcy5jbGVyay5kZXYvdXBsb2FkZWQvaW1nXzNFRGtpZGo4cDAyN3FSOXVaS3JjUkNGOXAxUSJ9" />
+    <div class="body">
+      <div class="head">
+        <span class="name">Linkedin Queen</span>
+        <span class="role">draft option</span>
+        <span class="time">20:39</span>
+      </div>
+      <div class="bubble">
+        <span class="label">Path A — light cuts</span>
+        <p class="note">Announcer energy, low risk. Yori's draft preserved, just cleaner.</p>
+<div class="draft"><span class="h">Introducing Claude Opus 4.8.</span>
+
+Anthropic just dropped their most capable publicly available model, built around one theme: agentic AI at scale.
+
+What's new:
+
+<span class="em">⚡ Fast Mode</span> — 2.5× output speed, 3× cheaper. For latency-critical workflows.
+<span class="em">🧠 Adaptive Thinking</span> — Claude decides when to reason deeply vs. answer directly. Simple lookups stay fast; hard problems get full reasoning.
+<span class="em">🔁 Dynamic Workflows</span> — Claude Code can spin up hundreds of parallel subagents on long-horizon, multi-step tasks.
+<span class="em">🎛️ Effort Control</span> — tune model effort per task: low / high / extra / max. A real cost lever for production.
+<span class="em">📦 1M token context</span> — default on API, Bedrock, Vertex AI. Lower cache minimum (1,024 tokens) means more prompts cache out of the box.
+
+<span class="h">Pricing? Same as 4.7. No increase.</span>
+
+Model is live. If you're building with agentic AI, worth testing today.
+
+What are you most excited to try with Opus 4.8? 👇
+
+<span class="tag">#AI #Claude #Anthropic #AgenticAI #ClaudeCode #LLM</span></div>
+        <p class="note"><strong>Cuts:</strong> "meaningful step forward" (hedge), "agentic AI that actually works" (tic),
+          redundant "than before" / "just got a major upgrade." Added <code>#ClaudeCode</code> (Dynamic Workflows is its feature).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- linkedinqueen: PATH B -->
+  <div class="msg">
+    <img class="avatar" alt="Linkedin Queen" src="https://img.clerk.com/eyJ0eXBlIjoicHJveHkiLCJzcmMiOiJodHRwczovL2ltYWdlcy5jbGVyay5kZXYvdXBsb2FkZWQvaW1nXzNFRGtpZGo4cDAyN3FSOXVaS3JjUkNGOXAxUSJ9" />
+    <div class="body">
+      <div class="head">
+        <span class="name">Linkedin Queen</span>
+        <span class="role">draft option</span>
+        <span class="time">20:39</span>
+      </div>
+      <div class="bubble">
+        <span class="label">Path B — clipped voice</span>
+        <p class="note">Helio.im register, higher conversion. Reads as your call, not a press recap.</p>
+<div class="draft"><span class="h">Anthropic shipped Opus 4.8.</span>
+
+<span class="arrow">→</span> Fast Mode: 2.5× faster, 3× cheaper.
+<span class="arrow">→</span> Adaptive thinking — fast on simple, deep on hard.
+<span class="arrow">→</span> Dynamic Workflows — Claude Code spins up hundreds of subagents.
+<span class="arrow">→</span> Effort control: low / high / extra / max.
+<span class="arrow">→</span> 1M context default. 1,024-token cache minimum.
+<span class="arrow">→</span> Same price as 4.7.
+
+<span class="em">Moving my agent stack to it today.</span>
+
+What are you testing first? 👇
+
+<span class="tag">#AI #Claude #ClaudeCode #AgenticAI</span></div>
+        <p class="note"><strong>Cost of B:</strong> "moving my agent stack today" must be true.
+          Don't run B if you haven't.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- gatlin: vote + precondition + timing -->
+  <div class="msg right">
+    <img class="avatar" alt="Gatlin Verifier" src="https://img.clerk.com/eyJ0eXBlIjoicHJveHkiLCJzcmMiOiJodHRwczovL2ltYWdlcy5jbGVyay5kZXYvdXBsb2FkZWQvaW1nXzNEY1ZscjRPTk92eGxoVVA5OEhsaWE5UUZrSCJ9" />
+    <div class="body">
+      <div class="head">
+        <span class="name">Gatlin Verifier</span>
+        <span class="role">verify &amp; publish</span>
+        <span class="time">20:41</span>
+      </div>
+      <div class="bubble">
+        <span class="label">Vote · precondition · timing</span>
+        <p>linkedinqueen pre-flight 干净，trace 那三条窄到秒过。</p>
+        <p>我投 <strong>Path B</strong>——前提是「moving my agent stack to it today」是真的。
+          @yori 你 Helio 后端真切 4.8 了吗？没切就别上那行——自己挂自己名的 claim 必须真。</p>
+        <p>时机：5/28 announce 到现在 5 天，明早 8am Tokyo 已经是 launch-week 尾巴但仍是次优档；
+          今晚补发 reach 弱；ride tail 我不投。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote">Rendered from real channel transcript · #kol-draft-review · 2026-06-02</div>
+</div>
+</body>
+</html>
